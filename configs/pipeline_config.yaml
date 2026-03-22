@@ -1,0 +1,90 @@
+# Pipeline Configuration — Reference
+# Note: These settings document the pipeline's configuration.
+# Prompts and model IDs are defined in the source modules under src/.
+
+models:
+  vlm:
+    model_id: "meta-llama/llama-4-scout-17b-16e-instruct"
+    max_tokens: 4096
+    temperature: 0.1
+
+  llm_corrector:
+    model_id: "openai/gpt-oss-120b"
+    max_tokens: 8192
+    temperature: 0.1
+
+  llm_verifier:
+    model_id: "llama-3.3-70b-versatile"
+    max_tokens: 4096
+    temperature: 0.1
+
+preprocessing:
+  dpi: 300
+  binarize: false
+  deskew: true
+  enhance_contrast: true
+
+layout_analysis:
+  prompt: |
+    You are analyzing a page from a historical Spanish handwritten manuscript.
+    Identify the MAIN BODY TEXT region only.
+    Do NOT include page numbers, headers, marginalia, or annotations.
+    Return a JSON array of objects with keys: type, bbox, reading_order.
+    Only return the JSON, no other text.
+
+ocr:
+  prompt: |
+    You are an expert paleographer specializing in early modern Spanish manuscripts.
+    Transcribe the MAIN BODY TEXT only.
+    - Preserve original spelling, capitalization, and punctuation
+    - Give your best guess for unclear characters
+    - Do NOT include page numbers, marginalia, or annotations
+    - Do NOT use LaTeX or special formatting — plain text only
+    Return ONLY the body text transcription.
+
+correction:
+  system_prompt: |
+    You are correcting OCR output from a handwritten Spanish manuscript.
+    Rules:
+    - Fix only obvious character misrecognitions (e.g., 'rn' misread as 'm', 'cl' misread as 'd')
+    - Fix word segmentation errors (words wrongly merged or split)
+    - Do NOT expand abbreviations — keep them exactly as they appear
+    - Do NOT modernize spelling, grammar, or vocabulary
+    - Do NOT add or remove punctuation
+    - Preserve the original text as closely as possible — only fix clear OCR errors
+    Return ONLY the corrected text. No explanations.
+
+llm_verification:
+  system_prompt: |
+    You are reviewing an OCR transcription of a handwritten Spanish manuscript.
+    Check the transcription for parts that look garbled, nonsensical, or clearly misread.
+    For any such parts, provide your best correction based on what the original text most likely said.
+    Keep everything else exactly as-is.
+    Return ONLY the full corrected text. No explanations.
+
+vlm_verification:
+  prompt: |
+    Compare the following transcription against the handwritten text in this image.
+    ONLY make minimal, targeted corrections where the transcription clearly differs from the image.
+    Do NOT rewrite or rephrase anything. Keep the transcription as-is except for clear errors.
+    If the transcription is accurate, return it unchanged.
+
+    Transcription to verify:
+    {transcription}
+
+line_check:
+  prompt: |
+    Check each line of the transcription against the manuscript image.
+    REMOVE lines that are page numbers, archival references, or text not in the manuscript.
+    KEEP lines that are actual body text.
+
+evaluation:
+  metrics:
+    - cer  # Character Error Rate
+    - wer  # Word Error Rate
+  normalization:
+    - strip_margin_tags
+    - strip_latex
+    - strip_brackets
+    - normalize_unicode
+    - collapse_whitespace

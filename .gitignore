@@ -1,0 +1,31 @@
+# Environment
+.env
+*.env
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Data (large files)
+data/raw/
+models/checkpoints/*.pt
+models/checkpoints/*.bin
+
+
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/

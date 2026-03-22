@@ -1,0 +1,236 @@
+{
+  "documents": {
+    "AHPG-1744": {
+      "year": 1744,
+      "description": "Filiación, hidalguía y limpieza de sangre"
+    },
+    "AHPG-1606": {
+      "year": 1606,
+      "description": "Criminal complaint (Elena de Aguirre)"
+    },
+    "Inquisicion-1640": {
+      "year": 1640,
+      "description": "Inquisition document (exorcism orders)"
+    },
+    "PT-1857": {
+      "year": 1857,
+      "description": "Marriage contract (Lizarza)"
+    },
+    "Pleito-Viana": {
+      "year": 1650,
+      "description": "Lawsuit between Marqués de Viana and heirs"
+    }
+  },
+  "ablation": {
+    "AHPG-1744": {
+      "Stage 2: Raw VLM OCR": {
+        "cer": 0.366,
+        "wer": 0.7075,
+        "char_distance": 430,
+        "word_distance": 150,
+        "pred_chars": 956,
+        "gt_chars": 1175,
+        "pred_words": 158,
+        "gt_words": 212
+      },
+      "Stage 3: LLM Corrected (GPT OSS 120B)": {
+        "cer": 0.3557,
+        "wer": 0.5849,
+        "char_distance": 418,
+        "word_distance": 124,
+        "pred_chars": 961,
+        "gt_chars": 1175,
+        "pred_words": 169,
+        "gt_words": 212
+      },
+      "Stage 3b: LLM Verified (Llama 3.3 70B)": {
+        "cer": 0.3566,
+        "wer": 0.5849,
+        "char_distance": 419,
+        "word_distance": 124,
+        "pred_chars": 960,
+        "gt_chars": 1175,
+        "pred_words": 168,
+        "gt_words": 212
+      },
+      "Stage 4: VLM Verified": {
+        "cer": 0.3557,
+        "wer": 0.5896,
+        "char_distance": 418,
+        "word_distance": 125,
+        "pred_chars": 973,
+        "gt_chars": 1175,
+        "pred_words": 171,
+        "gt_words": 212
+      }
+    },
+    "AHPG-1606": {
+      "Stage 2: Raw VLM OCR": {
+        "cer": 0.2344,
+        "wer": 0.459,
+        "char_distance": 478,
+        "word_distance": 179,
+        "pred_chars": 1806,
+        "gt_chars": 2039,
+        "pred_words": 335,
+        "gt_words": 390
+      },
+      "Stage 3: LLM Corrected (GPT OSS 120B)": {
+        "cer": 0.2496,
+        "wer": 0.4872,
+        "char_distance": 509,
+        "word_distance": 190,
+        "pred_chars": 1832,
+        "gt_chars": 2039,
+        "pred_words": 349,
+        "gt_words": 390
+      },
+      "Stage 3b: LLM Verified (Llama 3.3 70B)": {
+        "cer": 0.2491,
+        "wer": 0.4846,
+        "char_distance": 508,
+        "word_distance": 189,
+        "pred_chars": 1842,
+        "gt_chars": 2039,
+        "pred_words": 348,
+        "gt_words": 390
+      },
+      "Stage 4: VLM Verified": {
+        "cer": 0.2526,
+        "wer": 0.4897,
+        "char_distance": 515,
+        "word_distance": 191,
+        "pred_chars": 1850,
+        "gt_chars": 2039,
+        "pred_words": 349,
+        "gt_words": 390
+      }
+    },
+    "Inquisicion-1640": {
+      "Stage 2: Raw VLM OCR": {
+        "cer": 0.4071,
+        "wer": 0.7608,
+        "char_distance": 458,
+        "word_distance": 159,
+        "pred_chars": 897,
+        "gt_chars": 1125,
+        "pred_words": 159,
+        "gt_words": 209
+      },
+      "Stage 3: LLM Corrected (GPT OSS 120B)": {
+        "cer": 0.408,
+        "wer": 0.7512,
+        "char_distance": 459,
+        "word_distance": 157,
+        "pred_chars": 903,
+        "gt_chars": 1125,
+        "pred_words": 163,
+        "gt_words": 209
+      },
+      "Stage 3b: LLM Verified (Llama 3.3 70B)": {
+        "cer": 0.408,
+        "wer": 0.7512,
+        "char_distance": 459,
+        "word_distance": 157,
+        "pred_chars": 903,
+        "gt_chars": 1125,
+        "pred_words": 163,
+        "gt_words": 209
+      },
+      "Stage 4: VLM Verified": {
+        "cer": 0.408,
+        "wer": 0.7512,
+        "char_distance": 459,
+        "word_distance": 157,
+        "pred_chars": 903,
+        "gt_chars": 1125,
+        "pred_words": 163,
+        "gt_words": 209
+      }
+    },
+    "PT-1857": {
+      "Stage 2: Raw VLM OCR": {
+        "cer": 0.3142,
+        "wer": 0.5023,
+        "char_distance": 405,
+        "word_distance": 108,
+        "pred_chars": 1251,
+        "gt_chars": 1289,
+        "pred_words": 209,
+        "gt_words": 215
+      },
+      "Stage 3: LLM Corrected (GPT OSS 120B)": {
+        "cer": 0.3111,
+        "wer": 0.4977,
+        "char_distance": 401,
+        "word_distance": 107,
+        "pred_chars": 1251,
+        "gt_chars": 1289,
+        "pred_words": 208,
+        "gt_words": 215
+      },
+      "Stage 3b: LLM Verified (Llama 3.3 70B)": {
+        "cer": 0.3111,
+        "wer": 0.4977,
+        "char_distance": 401,
+        "word_distance": 107,
+        "pred_chars": 1251,
+        "gt_chars": 1289,
+        "pred_words": 208,
+        "gt_words": 215
+      },
+      "Stage 4: VLM Verified": {
+        "cer": 0.308,
+        "wer": 0.493,
+        "char_distance": 397,
+        "word_distance": 106,
+        "pred_chars": 1252,
+        "gt_chars": 1289,
+        "pred_words": 208,
+        "gt_words": 215
+      }
+    },
+    "Pleito-Viana": {
+      "Stage 2: Raw VLM OCR": {
+        "cer": 0.5807,
+        "wer": 0.7796,
+        "char_distance": 734,
+        "word_distance": 191,
+        "pred_chars": 1012,
+        "gt_chars": 1264,
+        "pred_words": 194,
+        "gt_words": 245
+      },
+      "Stage 3: LLM Corrected (GPT OSS 120B)": {
+        "cer": 0.5815,
+        "wer": 0.7878,
+        "char_distance": 735,
+        "word_distance": 193,
+        "pred_chars": 1008,
+        "gt_chars": 1264,
+        "pred_words": 193,
+        "gt_words": 245
+      },
+      "Stage 3b: LLM Verified (Llama 3.3 70B)": {
+        "cer": 0.5807,
+        "wer": 0.7878,
+        "char_distance": 734,
+        "word_distance": 193,
+        "pred_chars": 1009,
+        "gt_chars": 1264,
+        "pred_words": 193,
+        "gt_words": 245
+      },
+      "Stage 4: VLM Verified": {
+        "cer": 0.5807,
+        "wer": 0.7878,
+        "char_distance": 734,
+        "word_distance": 193,
+        "pred_chars": 1011,
+        "gt_chars": 1264,
+        "pred_words": 194,
+        "gt_words": 245
+      }
+    }
+  }
+}
